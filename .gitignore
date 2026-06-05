@@ -1,0 +1,99 @@
+# gallotan-sync .gitignore
+# Renata keeps committing her .env file, this is for her
+# also for whoever keeps checking in the discharge_dump_*.csv files -- you know who you are
+
+# --- secrets / credentials (PLEASE) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+config/local*.yml
+config/prod*.yml
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+venv/
+env/
+.venv/
+dist/
+build/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# --- node (frontend compliance dashboard, don't ask) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnp/
+.yarn/integrity
+
+# --- discharge logs / effluent dumps --- DO NOT COMMIT THESE
+# got burned once, never again, see incident report from 2024-11-07
+discharge_dump_*.csv
+effluent_export_*.json
+chromium_readings_raw/
+tannery_intake_logs/
+daily_coc_report_*.pdf
+batch_sample_*.xlsx
+epa_submission_staging/
+
+# --- local db stuff ---
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+local_db/
+db_snapshots/
+
+# --- IDE ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- test artifacts ---
+test_output/
+coverage/
+.hypothesis/
+# TODO: ask Benedikt if we still need the mock_epa_responses folder in tests/ or if we can nuke it
+mock_epa_responses/
+
+# --- docker ---
+docker-compose.override.yml
+.docker/
+
+# --- gallotan-specific generated files ---
+# the compliance engine spits these out, they're huge and useless after a run
+compliance_run_*/
+chemical_matrix_cache/
+*.gallotan_tmp
+gallotan_lock_*.json
+# 不要提交这些文件 -- this burned us in the staging deploy (JIRA-8827)
+rendered_reports/
+auto_flagged_violations_*.txt
+
+# --- misc ---
+*.bak
+*.orig
+*.tmp
+tmp/
+temp/
